@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Reliable HR Solutions – Insurance</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&amp;family=DM+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>
+  :root{--navy:#0a1628;--gold:#c9a84c;--gold2:#f0d080;--gold3:#e8c460;--white:#ffffff;--muted:#8899bb;--border:rgba(201,168,76,0.25);}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  body{background:var(--navy);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden;}
+  body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 70% 50% at 20% 20%,rgba(14,40,90,0.9) 0%,transparent 70%),radial-gradient(ellipse 60% 40% at 80% 80%,rgba(15,32,68,0.8) 0%,transparent 60%),radial-gradient(ellipse 50% 60% at 50% 50%,rgba(201,168,76,0.04) 0%,transparent 70%);pointer-events:none;z-index:0;}
+  body::after{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(201,168,76,0.035) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,0.035) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0;}
+  .page{position:relative;z-index:1;animation:fadeUp .55s ease both;}
+  .wrap{max-width:860px;margin:0 auto;padding:44px 22px 60px;}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+  .hero{text-align:center;padding:52px 40px 44px;border-radius:28px;border:1px solid var(--border);background:linear-gradient(160deg,rgba(255,255,255,0.07) 0%,rgba(255,255,255,0.02) 100%);backdrop-filter:blur(8px);margin-bottom:28px;position:relative;overflow:hidden;}
+  .hero::before{content:'';position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:320px;height:120px;background:radial-gradient(ellipse,rgba(201,168,76,0.16) 0%,transparent 70%);pointer-events:none;}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(201,168,76,0.12);border:1px solid rgba(201,168,76,0.35);border-radius:50px;padding:6px 18px;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gold3);margin-bottom:20px;}
+  .hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,6vw,52px);font-weight:700;color:var(--white);line-height:1.1;margin-bottom:8px;}
+  .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+  .hero-sub{font-size:14px;color:var(--muted);font-weight:300;letter-spacing:0.5px;}
+  .divider{width:60px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:20px auto;}
+  .hero-msg{font-size:15px;color:rgba(255,255,255,0.72);line-height:1.9;max-width:520px;margin:0 auto;}
+  .hero-msg strong{color:var(--gold3);font-weight:600;}
+  .btn-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:28px;}
+  .btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;padding:14px 28px;border-radius:14px;font-size:14px;font-weight:600;letter-spacing:0.3px;transition:all .28s ease;cursor:pointer;border:none;}
+  .btn-primary{background:linear-gradient(135deg,var(--gold) 0%,#a8792a 100%);color:var(--navy);box-shadow:0 8px 28px rgba(201,168,76,0.3);}
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(201,168,76,0.45);}
+  .btn-outline{background:rgba(255,255,255,0.05);color:var(--white);border:1px solid rgba(255,255,255,0.15);}
+  .btn-outline:hover{background:rgba(255,255,255,0.1);transform:translateY(-3px);border-color:rgba(255,255,255,0.3);}
+  .card{border-radius:22px;border:1px solid var(--border);background:linear-gradient(145deg,rgba(255,255,255,0.055) 0%,rgba(255,255,255,0.015) 100%);backdrop-filter:blur(6px);padding:32px 34px;margin-bottom:20px;}
+  .card-header{display:flex;align-items:center;gap:14px;margin-bottom:22px;}
+  .icon-box{width:44px;height:44px;border-radius:12px;background:rgba(201,168,76,0.12);border:1px solid rgba(201,168,76,0.25);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+  .card-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:700;color:var(--white);}
+  .steps{counter-reset:step;list-style:none;}
+  .steps li{counter-increment:step;display:flex;align-items:flex-start;gap:14px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,0.06);font-size:14px;color:rgba(255,255,255,0.76);line-height:1.65;}
+  .steps li:last-child{border-bottom:none;}
+  .steps li::before{content:counter(step,decimal-leading-zero);min-width:34px;height:34px;background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.3);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--gold3);flex-shrink:0;margin-top:1px;}
+  .steps li strong{color:var(--gold3);font-weight:600;}
+  .steps li .highlight{background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.3);border-radius:6px;padding:2px 10px;color:var(--gold2);font-weight:700;font-size:13px;display:inline-block;margin:2px 0;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .benefit-item{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:14px 16px;transition:background .2s;}
+  .benefit-item:hover{background:rgba(201,168,76,0.07);}
+  .bdot{width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));flex-shrink:0;}
+  .benefit-item span{font-size:13px;color:rgba(255,255,255,0.8);}
+  .info-box{background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.25);border-radius:14px;padding:16px 20px;font-size:14px;color:rgba(255,255,255,0.78);line-height:1.7;margin-bottom:16px;}
+  .info-box strong{color:var(--gold3);}
+  .docs-row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:4px;}
+  .btn-doc{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:12px 20px;border-radius:11px;font-size:13px;font-weight:600;color:rgba(255,255,255,0.85);background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);transition:all .25s;}
+  .btn-doc:hover{background:rgba(201,168,76,0.12);border-color:rgba(201,168,76,0.35);color:var(--gold3);transform:translateY(-2px);}
+
+  /* ── App Cards ── */
+  .app-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px;}
+  .app-card{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:18px 18px;transition:all .25s;text-decoration:none;cursor:pointer;}
+  .app-card:hover{background:rgba(201,168,76,0.09);border-color:rgba(201,168,76,0.35);transform:translateY(-3px);}
+  .app-icon{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;}
+  .app-icon.green{background:linear-gradient(135deg,#1a9e3f,#0d7a2e);}
+  .app-icon.blue{background:linear-gradient(135deg,#1665c1,#0d4a9e);}
+  .app-icon.web{background:linear-gradient(135deg,var(--gold),#a8792a);}
+  .app-info{}
+  .app-name{font-size:14px;font-weight:700;color:var(--white);margin-bottom:2px;}
+  .app-desc{font-size:12px;color:var(--muted);line-height:1.5;}
+  .app-tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;background:rgba(201,168,76,0.15);color:var(--gold3);border-radius:4px;padding:2px 7px;margin-top:5px;}
+
+  /* Claim steps alternate color */
+  .steps-claim li::before{background:rgba(201,168,76,0.1);border-color:rgba(201,168,76,0.3);color:var(--gold3);}
+  .steps-claim li strong{color:var(--gold3);}
+  .steps-claim li .highlight{background:rgba(201,168,76,0.15);border-color:rgba(201,168,76,0.3);color:var(--gold2);}
+
+  .footer{border-radius:22px;border:1px solid var(--border);background:linear-gradient(135deg,rgba(201,168,76,0.08) 0%,rgba(255,255,255,0.02) 100%);padding:30px 34px;text-align:center;margin-top:8px;}
+  .footer-name{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;color:var(--white);margin-bottom:4px;}
+  .footer-role{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold3);font-weight:600;margin-bottom:16px;}
+  .footer-contacts{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:14px;}
+  .contact-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:50px;padding:5px 14px;font-size:12px;color:rgba(255,255,255,0.75);text-decoration:none;transition:all .2s;}
+  .contact-pill:hover{background:rgba(201,168,76,0.1);border-color:rgba(201,168,76,0.3);color:var(--gold3);}
+  .tagline{font-family:'Cormorant Garamond',serif;font-size:17px;font-style:italic;color:var(--gold3);opacity:0.9;}
+  /* ── RHS Navbar ── */
+  .rhs-nav{position:sticky;top:0;z-index:100;background:rgba(10,22,40,0.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(201,168,76,0.18);padding:0 22px;}
+  .rhs-nav-inner{max-width:860px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px;}
+  .rhs-logo{display:flex;align-items:center;gap:11px;text-decoration:none;}
+  .rhs-logomark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--gold) 0%,#a8792a 100%);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;color:var(--navy);flex-shrink:0;box-shadow:0 4px 14px rgba(201,168,76,0.35);font-family:'Cormorant Garamond',serif;letter-spacing:-1px;}
+  .rhs-logotype{display:flex;flex-direction:column;line-height:1;}
+  .rhs-logotype-main{font-family:'Cormorant Garamond',serif;font-size:17px;font-weight:700;color:var(--white);letter-spacing:0.3px;}
+  .rhs-logotype-sub{font-size:9px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold3);margin-top:2px;}
+  .rhs-nav-right{display:flex;align-items:center;gap:8px;}
+  .rhs-nav-tag{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);border:1px solid rgba(255,255,255,0.1);border-radius:50px;padding:4px 12px;}
+  .rhs-nav-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px rgba(201,168,76,0.7);animation:pulse 2s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 8px rgba(201,168,76,0.7);}50%{opacity:0.6;box-shadow:0 0 14px rgba(201,168,76,0.4);}}
+
+  /* ── Powered-by strip in hero ── */
+  .powered-strip{display:inline-flex;align-items:center;gap:8px;background:rgba(10,22,40,0.5);border:1px solid rgba(201,168,76,0.2);border-radius:50px;padding:5px 14px 5px 8px;margin-bottom:18px;}
+  .powered-avatar{width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,var(--gold),#a8792a);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:11px;font-weight:900;color:var(--navy);}
+  .powered-text{font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);}
+  .powered-text strong{color:var(--gold3);}
+
+  /* ── Enhanced Footer ── */
+  .footer-brand{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:16px;}
+  .footer-logomark{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--gold) 0%,#a8792a 100%);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:900;color:var(--navy);box-shadow:0 6px 20px rgba(201,168,76,0.3);}
+  .footer-brand-text{}
+  .footer-company{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;color:var(--white);line-height:1;}
+  .footer-company em{font-style:normal;background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+  .footer-dept{font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold3);margin-top:3px;}
+  .footer-divider{width:80px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:16px auto;}
+  .footer-copy{font-size:11px;color:rgba(255,255,255,0.3);margin-top:12px;letter-spacing:0.3px;}
+
+  @media(max-width:620px){
+    .wrap{padding:24px 14px 40px;}
+    .hero{padding:34px 20px 30px;}
+    .card{padding:22px 18px;}
+    .grid2{grid-template-columns:1fr;}
+    .app-grid{grid-template-columns:1fr;}
+    .btn-row{flex-direction:column;align-items:center;}
+    .btn{width:100%;max-width:280px;justify-content:center;}
+    .footer{padding:24px 18px;}
+    .rhs-logotype-main{font-size:14px;}
+    .rhs-nav-tag{display:none;}
+  }
+body{background:linear-gradient(125deg,#e5f5ff,#e8faf1,#fff7dc,#ffede4);background-size:300% 300%;animation:flow 18s infinite alternate;color:#17475a} @keyframes flow{to{background-position:100% 100%}} body::before,body::after{display:none}:root{--navy:#17475a;--white:#17475a;--gold:#16758b;--gold2:#12576b;--gold3:#16758b;--muted:#456879;--border:#c9e4e8}.rhs-nav,.hero,.footer{background:linear-gradient(110deg,#bce7ff,#b9efdf,#ffedb7,#ffd9c5)}.card{background:#ffffffed;box-shadow:0 8px 24px #235e7310}.hero-msg,.steps li,.benefit-item span,.info-box,.btn-doc,.contact-pill,.footer-copy{color:#355969}.btn-primary,.rhs-logomark,.footer-logomark{background:linear-gradient(110deg,#a9dff7,#a8e8d5,#ffe0a0);color:#17475a}.rhs-logomark{animation:float 3s infinite alternate}@keyframes float{to{transform:translateY(-4px)}}.loginform{display:grid;gap:12px;max-width:420px;margin:auto}.loginform input{padding:13px;border:1px solid #b9dfe5;border-radius:10px;font:inherit;width:100%}.loginform label{font-weight:600}.loginform button{justify-content:center}.member{padding:14px;border:1px solid #c9e4e8;border-radius:12px;margin:10px 0;background:#f4fafb}.member p{margin:6px 0}.notice{font-size:13px;color:#456879;margin:12px 0;line-height:1.6} [hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<style>[hidden]{display:none!important}#serviceViewer{margin-top:24px}#serviceTitle{margin:12px 0;color:#17475a}@media print{body *{visibility:hidden!important}#personal:not([hidden]),#personal:not([hidden]) *{visibility:visible!important}#personal{position:absolute;inset:0;background:white!important;color:black!important}#personal button{display:none!important}#personal p,#personal h2{color:black!important}}</style><style>body:not(.signed-in) .rhs-nav-right{display:none}body:not(.signed-in) .wrap{min-height:calc(100vh - 60px);display:grid;place-items:center}#login{width:min(100%,470px);margin:0 auto;background:#ffffffed;box-shadow:0 18px 65px #17475a20}.login-brand{text-align:center;margin-bottom:25px}.login-brand h1{font-size:28px;margin:18px 0 6px}.login-orbit{position:relative;display:grid;place-items:center;width:76px;height:76px;margin:auto;border-radius:50%;background:linear-gradient(135deg,#bce7ff,#b9efdf,#ffedb7);font-weight:900;font-size:24px}.login-orbit:after{content:"";position:absolute;inset:-7px;border:2px solid transparent;border-top-color:#16758b;border-bottom-color:#e5b64b;border-radius:50%;animation:spin 5s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.login-credit{text-align:center;font-size:12px;margin-top:24px;color:#456879}@media(prefers-reduced-motion:reduce){.login-orbit:after{animation:none}}</style></head>
+<body>
+<!-- RHS NAVBAR -->
+<nav class="rhs-nav">
+<div class="rhs-nav-inner">
+<a class="rhs-logo" href="#">
+<div class="rhs-logomark">RHS</div>
+<div class="rhs-logotype">
+<span class="rhs-logotype-main">Reliable HR Solutions</span>
+<span class="rhs-logotype-sub">Employee Benefits Portal</span>
+</div>
+</a>
+<div class="rhs-nav-right">
+<div class="rhs-nav-dot"></div>
+<span class="rhs-nav-tag">Employee Benefits</span>
+</div>
+</div>
+</nav>
+<div class="page">
+<div class="wrap"><section class="card" id="login"><div class="login-brand"><div class="login-orbit">RHS</div><h1>Employee Insurance Hub</h1><p>Reliable HR Solutions · Employee Benefits</p></div><h2 class="card-title">Access my insurance</h2><p class="notice">Exclusive for RHS employees. Enter your own details.</p><form class="loginform" id="employeeForm"><label>RHS Code<input autocomplete="username" maxlength="30" name="code" placeholder="RHS123" required=""/></label><label>Date of birth<input autocomplete="bday" name="dob" required="" type="date"/></label><button class="btn btn-primary">Access my insurance</button><p id="message" role="status"></p></form><p class="login-credit">Designed &amp; Developed by Gaurav Patil</p></section><div hidden="" id="dashboard">
+<!-- HERO -->
+<div class="hero">
+<div class="powered-strip">
+<div class="powered-avatar">RHS</div>
+<span class="powered-text">Issued by <strong>Reliable HR Solutions</strong></span>
+</div>
+<div class="badge"><span>✦</span> Bajaj Allianz · Group Health Policy <span>✦</span></div>
+<h1>Health<br/><em>Insurance e-Card</em></h1>
+<p class="hero-sub">Cashless Treatment · Bajaj Allianz Network Hospitals</p>
+<div class="divider"></div>
+<p class="hero-msg">
+        Sign in to check your <strong>Health Insurance e-Card</strong> and eligibility for
+        <strong>Cashless Treatment</strong> across all Bajaj Allianz empanelled hospitals.
+      </p>
+</div><section class="card" hidden="" id="personal"><div class="card-header"><h2 class="card-title">My insurance &amp; family</h2><button class="btn btn-outline" id="logout">Sign out</button></div><div id="profile"></div><div id="family"></div><p class="notice">RHS reference card is not an insurer-issued cashless e-card. Official cards require insurer integration.</p><button class="btn btn-primary" id="printCard" type="button">Print / Save RHS reference card as PDF</button></section><div class="card" id="services"><h2 class="card-title">Insurance services</h2><div class="btn-row"><button class="btn btn-primary" data-service="hospital">Find network hospital</button><button class="btn btn-outline" data-service="claim">Claim details &amp; guidance</button><button class="btn btn-outline" data-service="ecard">Official e-Card</button></div><p class="notice">Insurer services are displayed here when embedding is supported. No claim submission or live status is simulated.</p><section hidden="" id="serviceViewer"><h3 id="serviceTitle"></h3><p class="notice" id="serviceNote"></p><iframe id="serviceFrame" referrerpolicy="no-referrer" style="width:100%;height:620px;border:1px solid #b9dfe5;border-radius:14px;background:white" title="Insurance service"></iframe><button class="btn btn-outline" id="closeService">Close service</button></section></div>
+<p class="notice">General benefit and claim guidance below is from the RHS insurance guide. Confirm current policy terms, deadlines and eligibility with HR or the insurer.</p> <!-- HOW TO DOWNLOAD -->
+<!-- e-CARD BENEFITS -->
+<div class="card">
+<div class="card-header">
+<div class="icon-box">🛡️</div>
+<h2 class="card-title">e-Card Benefits</h2>
+</div>
+<div class="grid2">
+<div class="benefit-item"><div class="bdot"></div><span>Cashless hospitalization</span></div>
+<div class="benefit-item"><div class="bdot"></div><span>Simplified admission documentation</span></div>
+<div class="benefit-item"><div class="bdot"></div><span>Instant identity verification</span></div>
+<div class="benefit-item"><div class="bdot"></div><span>Covers all enrolled family members</span></div>
+<div class="benefit-item"><div class="bdot"></div><span>Access to eligible network hospitals</span></div>
+<div class="benefit-item"><div class="bdot"></div><span>24x7 helpline support</span></div>
+</div>
+</div>
+<!-- POLICY DETAILS -->
+<div class="card">
+<div class="card-header">
+<div class="icon-box">📌</div>
+<h2 class="card-title">Policy Details</h2>
+</div>
+<div class="info-box">
+<strong>Insurer:</strong> Bajaj Allianz General Insurance Co. Ltd.<br/>
+<strong>Policy Type:</strong> Group Mediclaim Policy<br/>
+<strong>Policy Number:</strong> <span style="color:var(--gold2);font-weight:700;">OG-26-2025-8403-00000044</span><br/>
+<strong>Coverage:</strong> Employee + Dependents (Spouse &amp; Children)<br/>
+<strong>Claim Type:</strong> Cashless at Network Hospitals / Reimbursement elsewhere
+      </div>
+</div>
+<!-- ══════════════════════════════════════════
+         NEW: ONLINE CLAIM FILING PROCEDURE
+    ══════════════════════════════════════════ -->
+<div class="card" id="claimGuide">
+<div class="card-header">
+<div class="icon-box">🖥️</div>
+<h2 class="card-title">Online Claim Filing Procedure</h2>
+</div>
+<!-- Cashless -->
+<p style="font-size:13px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold3);margin-bottom:10px;">🏥 Cashless Claim (Planned / Emergency)</p>
+<ol class="steps steps-claim" style="margin-bottom:24px;">
+<li>Visit a <strong>Bajaj Allianz Network Hospital</strong> — show your e-Card at the insurance desk</li>
+<li>Hospital sends a <strong>Pre-Authorization Request</strong> to Bajaj Allianz on your behalf</li>
+<li>Bajaj Allianz reviews &amp; sends an <strong>approval / query</strong> within 2–4 hours (planned) or 1 hour (emergency)</li>
+<li>Once approved, treatment proceeds — <strong>no upfront payment required</strong> for covered amounts</li>
+<li>At discharge, sign the <strong>Final Claim Form</strong> provided by the hospital; any non-covered charges are paid by you</li>
+<li>Track claim status via the <strong>Caringly Yours App</strong> or the web portal below</li>
+</ol>
+<!-- Reimbursement -->
+<p style="font-size:13px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold3);margin-bottom:10px;">📤 Reimbursement Claim (Non-Network Hospital)</p>
+<ol class="steps steps-claim" style="margin-bottom:20px;">
+<li>Pay the hospital bills yourself and collect <strong>all original bills, receipts &amp; reports</strong></li>
+<li>Log in to <span class="highlight">www.bajajallianz.com</span> or open the <strong>Caringly Yours App</strong></li>
+<li>Go to <strong>Claims → Health → Intimate a Claim</strong> and fill in patient &amp; policy details</li>
+<li>Upload scanned copies of: <strong>Discharge Summary, Hospital Bills, Doctor Prescriptions, Lab Reports, NEFT Form</strong></li>
+<li>Submit the claim — note the <strong>Claim Reference Number</strong> for tracking</li>
+<li>Bajaj Allianz processes within <strong>7–15 working days</strong>; approved amount is credited to your bank account via NEFT</li>
+<li>Track status anytime via <strong>App / Website / Helpline: 1800-209-5858</strong></li>
+</ol>
+<div class="info-box" style="margin-bottom:0;">
+        ⚠️ <strong>Important:</strong> Intimate your claim within <strong>24 hours for emergency</strong> and <strong>72 hours for planned</strong> hospitalization to avoid delays. Keep all original documents safe until the claim is fully settled.
+      </div>
+<button class="btn btn-primary" data-service="claimweb">Insurer claim service</button></div>
+<!-- ══════════════════════════════════════════
+         NEW: BAJAJ CLAIM APP & WEB PORTAL
+    ══════════════════════════════════════════ -->
+<!-- DOCUMENTS -->
+<div class="card">
+<div class="card-header">
+<div class="icon-box">📄</div>
+<h2 class="card-title">Policy &amp; Claim Documents</h2>
+</div>
+<div class="docs-row">
+<a class="btn-doc" data-preview="https://drive.google.com/file/d/1V69TR1EyaWBo_jc_SM747DN_X7CXtrcX/preview" href="#serviceViewer">📥 NEFT Form</a>
+<a class="btn-doc" data-preview="https://drive.google.com/file/d/1iM64xMWss_zW2d_5VBwZahcITHW5TIvs/preview" href="#serviceViewer">📥 Reimbursement Form</a>
+<a class="btn-doc" data-preview="https://drive.google.com/file/d/1dyy4z1wUdmSEIpo3gQP1Btm3-6k3dirj/preview" href="#serviceViewer">📥 Policy Details PPT</a>
+</div>
+</div>
+<div class="footer">
+<div class="footer-brand">
+<div class="footer-logomark">RHS</div>
+<div class="footer-brand-text">
+<div class="footer-company"><em>Reliable</em> HR Solutions</div>
+<div class="footer-dept">Human Resources Department</div>
+</div>
+</div>
+<div class="footer-divider"></div>
+<p class="footer-name">Gaurav Patil</p>
+<p class="footer-role">HR Manager – Reliable HR Solutions</p>
+<div class="footer-contacts">
+<a class="contact-pill" href="tel:8999299300">📞 8999299300</a>
+<a class="contact-pill" href="mailto:rhsgaurav@gmail.com">✉️ rhsgaurav@gmail.com</a>
+</div>
+<p class="tagline">"Your health, our priority."</p>
+<p class="footer-copy">© 2025 Reliable HR Solutions · All employee benefits managed with care</p>
+</div>
+</div></div>
+</div>
+<script>
+const API='https://rhs-employee-api.vercel.app/api/employee';const form=document.getElementById('employeeForm'),msg=document.getElementById('message'),personal=document.getElementById('personal');function line(parent,label,value){const p=document.createElement('p');p.textContent=label+': '+(value||'Not available');parent.append(p)}form.onsubmit=async e=>{e.preventDefault();const b=form.querySelector('button');b.disabled=true;msg.textContent='Verifying…';try{if(!API.startsWith('https://'))throw Error('HR has not configured the secure connection yet.');const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form))),cache:'no-store'});if(!r.ok)throw Error(r.status===429?'Too many attempts. Try later.':'Unable to verify details. Contact HR if needed.');const x=await r.json();const profile=document.getElementById('profile'),family=document.getElementById('family');profile.replaceChildren();family.replaceChildren();for(const [k,v] of Object.entries(x.profile))line(profile,k,v);for(const m of x.members){const d=document.createElement('div');d.className='member';for(const [k,v] of Object.entries(m))line(d,k,v);family.append(d)}form.reset();msg.textContent='';document.getElementById('login').hidden=true;personal.hidden=false;document.getElementById('dashboard').hidden=false;document.body.classList.add('signed-in');window.scrollTo(0,0)}catch(e){msg.textContent=e.message}finally{b.disabled=false}};document.getElementById('logout').onclick=()=>{document.getElementById('dashboard').hidden=true;document.body.classList.remove('signed-in');document.getElementById('closeService').click();personal.hidden=true;document.getElementById('profile').replaceChildren();document.getElementById('family').replaceChildren();document.getElementById('login').hidden=false;form.reset();msg.textContent='';window.scrollTo(0,0)};window.addEventListener('pagehide',()=>document.getElementById('logout').click());</script><script>
+const viewer=document.getElementById('serviceViewer'), frame=document.getElementById('serviceFrame');
+function showService(title,url){if(document.getElementById('dashboard').hidden)return;viewer.hidden=false;document.getElementById('serviceTitle').textContent=title;document.getElementById('serviceNote').textContent='This is an embedded third-party service. If it is blank or blocked, the provider does not permit embedding; contact HR for assistance. Insurer authentication and CAPTCHA may still apply.';frame.src=url;viewer.scrollIntoView({behavior:'smooth'});}
+const services={hospital:['Hospital locator','https://www.bajajgeneralinsurance.com/branch-locator.html'],ecard:['Official insurer e-Card','https://hcm.bajajgeneral.com/BagicHCM/Health_Ecard/hlth_idcrddwn.jsp'],claimweb:['Insurer claim service','https://www.bajajgeneralinsurance.com/health-insurance-plans/health-insurance-claim-process.html']};
+document.querySelectorAll('[data-service]').forEach(b=>b.onclick=()=>{if(b.dataset.service==='claim')document.getElementById('claimGuide').scrollIntoView({behavior:'smooth'});else showService(...services[b.dataset.service]);});document.querySelectorAll('[data-preview]').forEach(a=>a.onclick=e=>{e.preventDefault();showService(a.textContent.trim(),a.dataset.preview)});document.getElementById('closeService').onclick=()=>{frame.src='about:blank';viewer.hidden=true};document.getElementById('printCard').onclick=()=>window.print();
+</script></body>
+</html>
