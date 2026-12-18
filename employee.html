@@ -133,6 +133,37 @@ body{background:linear-gradient(125deg,#e5f5ff,#e8faf1,#fff7dc,#ffede4);backgrou
 @media (max-width:480px) {#personal .member {font-size:14px} #personal .btn {padding-inline:12px}}
 #personal button:disabled {opacity:.65;cursor:progress}
 </style>
+<style>@property --sky{syntax:"<color>";inherits:true;initial-value:#94d8ff}
+@property --mist{syntax:"<color>";inherits:true;initial-value:#99efd4}
+@property --sun{syntax:"<color>";inherits:true;initial-value:#ffe6a2}
+@property --accent{syntax:"<color>";inherits:true;initial-value:#14647b}
+@property --ink{syntax:"<color>";inherits:true;initial-value:#153e52}
+:root{--sky:#94d8ff;--mist:#99efd4;--sun:#ffe6a2;--accent:#14647b;--ink:#153e52;transition:--sky 2.5s ease-in-out,--mist 2.5s ease-in-out,--sun 2.5s ease-in-out,--accent 2.5s ease-in-out,--ink 2.5s ease-in-out;}
+:root{--navy:var(--ink);--white:var(--ink);--gold:var(--accent);--gold2:var(--ink);--gold3:var(--accent);
+--border:color-mix(in srgb,var(--accent) 23%,white);
+--tint:color-mix(in srgb,var(--mist) 22%,white);
+--ribbon:linear-gradient(112deg,var(--sky),var(--mist) 58%,var(--sun))}
+body{animation:none;color:var(--ink);background:linear-gradient(#ffffff60,#ffffff70),radial-gradient(ellipse at 6% 8%,var(--sky),transparent 66%),radial-gradient(ellipse at 95% 88%,var(--sun),transparent 67%),var(--mist);background-attachment:fixed}
+.rhs-nav,.hero,.footer{background:linear-gradient(#ffffff65,#ffffff65),var(--ribbon);border-color:var(--border)}
+.rhs-logomark,.footer-logomark,.login-orbit,.btn-primary,.powered-avatar{background:var(--ribbon);color:var(--ink);box-shadow:0 5px 18px color-mix(in srgb,var(--accent) 14%,transparent)}
+.login-orbit:after{border-top-color:var(--accent);border-bottom-color:var(--sun)}
+.card,#login{background:#ffffffef;box-shadow:0 16px 52px color-mix(in srgb,var(--accent) 12%,transparent);border-color:var(--border)}
+.login-brand h1,.card-title{color:var(--ink)}
+.loginform input{border-color:var(--border);min-width:0;color:var(--ink);background:white}
+.loginform input:focus-visible,.btn:focus-visible,#colorToggle:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.member,.app-card,.btn-doc,.icon-box,.info-box,.btn-outline,.powered-strip,.badge{background:var(--tint);border-color:var(--border)}
+#personal .member .btn,.btn-outline:hover,.btn-doc:hover,.app-card:hover{background:color-mix(in srgb,var(--mist) 49%,white);border-color:var(--border);color:var(--ink)}
+#personal .member .btn:hover{background:var(--mist)}
+.btn-primary:hover{box-shadow:0 8px 24px color-mix(in srgb,var(--accent) 19%,transparent)}
+#colorToggle{margin-left:auto;display:flex;align-items:center;justify-content:center;gap:8px;background:#ffffffb5;color:var(--ink);border:1px solid var(--border);border-radius:30px;font:600 12px inherit;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;padding:8px 14px;min-height:38px;white-space:nowrap}
+#colorToggle:hover{background:white}
+#colorToggle:before{content:"";box-sizing:border-box;width:10px;height:12px;border-inline:3px solid currentColor}
+#colorToggle[data-stopped]:before{border:6px solid transparent;border-left:10px solid currentColor;border-right:0}
+@media(max-width:600px){.rhs-nav-right{display:none}.rhs-nav{padding:0 12px}.rhs-nav-inner{gap:6px}.rhs-logotype-sub{letter-spacing:1px;font-size:8px}#colorToggle{padding:7px 10px;font-size:11px}.rhs-logo{gap:7px}.loginform{grid-template-columns:minmax(0,1fr)}.loginform input{font-size:16px}body:not(.signed-in) .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:365px){.rhs-logotype-sub{display:none}.rhs-logotype-main{display:block;max-width:115px;line-height:1.1}}
+@media(prefers-reduced-motion:reduce){:root{transition:none}}
+@media print{#colorToggle{display:none}}
+</style>
 </head>
 <body>
 <!-- RHS NAVBAR -->
@@ -145,6 +176,7 @@ body{background:linear-gradient(125deg,#e5f5ff,#e8faf1,#fff7dc,#ffede4);backgrou
 <span class="rhs-logotype-sub">Employee Benefits Portal</span>
 </div>
 </a>
+<button type="button" id="colorToggle">Pause colors</button>
 <div class="rhs-nav-right">
 <div class="rhs-nav-dot"></div>
 <span class="rhs-nav-tag">Employee Benefits</span>
@@ -592,6 +624,38 @@ function downloadCards(selected) {
   }
 }
 
+</script>
+<script>
+(() => {
+  const palettes = [
+    ['#94d8ff','#99efd4','#ffe6a2','#14647b','#153e52'],
+    ['#c0b4ff','#f6c5ef','#ffdbbb','#67449a','#392957'],
+    ['#ffb7ad','#ffdb9f','#fff3b3','#944421','#582f27'],
+    ['#91e3ca','#c8eea4','#90e0f2','#096553','#173f3e'],
+    ['#ffb2cd','#ffd6d4','#d4b9ff','#913467','#54263f'],
+    ['#99c1ff','#b9c8ff','#a6f0f1','#324fa1','#203664']
+  ];
+  const keys = ['--sky','--mist','--sun','--accent','--ink'];
+  const button = document.getElementById('colorToggle');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let index=0, paused=motion.matches, timer;
+  function paint(){
+    keys.forEach((key,i)=>document.documentElement.style.setProperty(key,palettes[index][i]));
+  }
+  function schedule(){
+    clearInterval(timer);
+    button.toggleAttribute('data-stopped',paused);
+    button.textContent=paused?'Play colors':'Pause colors';
+    if(!paused&&!document.hidden) timer=setInterval(()=>{
+      index=(index+1)%palettes.length;
+      paint();
+    },8000);
+  }
+  button.onclick=()=>{paused=!paused;schedule()};
+  motion.addEventListener('change',()=>{paused=motion.matches;schedule()});
+  document.addEventListener('visibilitychange',schedule);
+  schedule();
+})();
 </script>
 </body>
 </html>
